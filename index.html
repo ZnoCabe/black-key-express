@@ -1,0 +1,561 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>黑键急行 · Black Key Express</title>
+<style>
+*{box-sizing:border-box}body{background:#121116;color:#f6f1e7;margin:0;font:16px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif}main{max-width:1040px;margin:auto;padding:32px 5vw 64px}a{color:inherit;text-underline-offset:5px}nav,.line,.controls{display:flex;gap:12px;align-items:center;flex-wrap:wrap}nav{justify-content:space-between;font-size:14px}small,output,b{font:600 13px/1.5 ui-monospace,monospace;letter-spacing:.06em}small,b{color:#c3adff}header{margin:32px 0;padding:26px 30px;background:#d2c2ff;color:#16131f;border-radius:16px;position:relative;overflow:hidden}header:after{content:"";width:47%;height:108px;position:absolute;right:-3%;top:-12px;transform:skew(-22deg);background:repeating-linear-gradient(90deg,#16131f 0 8%,transparent 8% 12%,#16131f 12% 20%,transparent 20% 37%,#16131f 37% 45%,transparent 45% 49%,#16131f 49% 57%,transparent 57% 61%,#16131f 61% 69%,transparent 69% 86%)}h1{font-size:clamp(36px,6vw,64px);line-height:1.12;letter-spacing:-.05em;margin:12px 0}header audio{width:100%;display:block;margin:20px 0 12px}h2{font-size:26px;margin:34px 0 14px}header b{color:inherit}button,.grid a,.chap a{border:1px solid #46414e;color:inherit;background:#232129;border-radius:9px;font:inherit;cursor:pointer;padding:8px 13px;text-decoration:none;text-align:left}button:hover,.grid a:hover,.chap a:hover{border-color:#d1bbff}button.on,#play{color:#17141a;background:#ddfc94;border-color:transparent}.jump button{color:#16131f;background:none;border-color:#81739d;font-size:14px;padding:4px 10px}.jump button:hover{background:#f7f3ff}.chap,.grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}.chap button{font-size:15px}.chap button.on{background:#d2c2ff}section{background:#1e1c24;padding:20px;border-radius:12px;margin-top:14px}section h2{margin:5px 0}p{color:#c6c1ce;margin:6px 0 16px}canvas{display:block;width:100%;height:105px;cursor:crosshair;touch-action:none}#beats{display:grid;grid-template-columns:repeat(4,1fr);margin:8px 0 16px;gap:4px}#beats button{font:14px monospace;text-align:center;padding:6px 0}output{margin-left:auto}.grid a{display:flex;gap:10px;align-items:center}.grid b{min-width:20px}.grid a:nth-child(9),.grid a:nth-child(10){border-color:#916dc9}details{border-top:1px solid #46414e;padding:12px 0}summary{cursor:pointer}details article{white-space:pre-wrap;margin:14px 0;padding:12px 16px;background:#24212c;border-left:3px solid #c3adff}footer{margin-top:32px;color:#bdb7c6;font-size:14px}button:disabled{opacity:.5}a:focus-visible,button:focus-visible{outline:3px solid #e6fea1}
+@media(max-width:700px){.grid,.chap{grid-template-columns:1fr 1fr}header{padding:18px}header:after{width:32%;height:88px}.chap button{font-size:13px;padding:8px 5px}section{padding:12px}.grid a,.chap button{font-size:14px;padding:8px}.line,.controls{gap:6px}output{width:100%}nav{font-size:12px}h2{font-size:22px}}
+</style>
+<main><nav><small>BKE / 18　·　FL STUDIO</small><div><a href="#lab">同拍实验</a>　<a href="#archive">原演示</a>　<a href="#log">交互</a></div></nav>
+<header><b>BLACK KEY EXPRESS</b><h1>黑键急行</h1>18 Reply　/　192 BPM　/　4⁄4
+<div class="line" style="margin-top:12px;font-weight:600"><a href="https://www.bilibili.com/video/BV1gnC1zBEMt" target="_blank" rel="noopener noreferrer">B 站工程录屏 ↗</a>　<a href="https://github.com/ZnoCabe/black-key-express" target="_blank" rel="noopener noreferrer">GitHub 项目 ↗</a></div>
+<audio id="song" controls preload="metadata" src="audio/18-reply.mp3"></audio>
+<div id="jump" class="line jump"></div></header>
+<h2 id="lab">同一个小节，换个版本听</h2>
+<p>选一组实验，按播放，再点版本名。下方数字可定位到四小节乐句。各版保留原混音电平，请先调低耳机音量。</p>
+<div id="groups" class="chap"></div>
+<section><small id="meta"></small><h2 id="title"></h2><p id="guide"></p><div id="mix" class="line"></div>
+<canvas id="wave" width="1600" height="210" aria-label="波形，点击定位"></canvas>
+<div id="beats"></div><div class="controls"><button id="play" disabled>载入</button><button id="loop">循环四小节</button><button id="back">回到开头</button><output id="clock"></output></div></section>
+<h2 id="archive">创作时的交互演示</h2><p>先看钢琴瀑布流。独立分支《水银回路》可在上方第 03 组试听。各页自带音频，点开后可用浏览器返回。</p>
+<div id="links" class="grid"></div>
+<h2 id="log">37 条创作输入</h2><p>按阶段展开。私人称呼已替换，附件以代号标注。<a href="#full">查看逐条答复与进度</a></p>
+<!--LOG--><details><summary>P01–P15　钢琴动机与电音初排</summary><article id="P01"><b>P01</b>　咱们来写点高难度的 我大致的构思是音游风，速度很快，200BPM左右，你先不开FL，只用钢琴音色写开头 开头是爵士风的钢琴，都是一个小节的四个和弦加上一个小节的快速碎音，四个和弦是降B、C、降D、降E，写得小调一点，你写得厉害一点，咱们看看写出来效果如何</article><article id="P02"><b>P02</b>　四个强调和弦一直都是我那个调试试</article><article id="P03"><b>P03</b>　可以可以，有点感觉了 我更喜欢爵士乐版本，咱们就用爵士小调版吧 但是我可能对和弦最高音比较敏感，你这个听起来像F、降G、F、降D了</article><article id="P04"><b>P04</b>　不错不错，就是这个味 明天开始写后面的，然后丢FL里面加音色加FX，今天没额度了</article><article id="P05"><b>P05</b>　附件 · FL Studio 工程目录 Jass-with-astra
+
+我已经自己写到新的FL工程里面了，还填了一点内容 你写的16个小节有点太长了，咱们要不给压到8个小节，然后我在工程里在你写的16个小节后面又加了16个小节，你把一整首都续写完吧，依然是爵士风，大概2分钟多一点就可以了 我加的部分是自己想到的一些律动，这一段是相对舒缓的，你可以在上面加花，或者你能想出来更好的走向也行，开头的部分如果想调整也可以调整，总之只要旋律发挥好就可以了 我对这首歌大致的想法呀，它不是一个纯乐器的曲子，我想带一段breakcore和一段hi-tech，稍微有点炫技，你可以在编的旋律里面考虑考虑这两个段落的钢琴应该怎么写更合适 你先把钢琴确定下来吧，下面我们就要开始考虑各种采样和合成器，甚至要开始设计炫酷音色了</article><article id="P06"><b>P06</b>　我的走向可能写得有点奇怪呀 你要是有好想法，也不必完全按我的来嘛</article><article id="P07"><b>P07</b>　直接把我用的钢琴换成你用的钢琴吧，那个听着底子还挺好的</article><article id="P08"><b>P08</b>　太棒了太棒了我挑不出一点毛病来！！！你就把这个工程它当作正式工程开始做吧 然后…… 你试着开始添breakcore段吧，好好利用我的各种采样哦，把整个工程结构组织好，方便我进一步混音和调整编排，我有预感这是个超级大的工程呢</article><article id="P09"><b>P09</b>　哈哈哈哈你用hardcore kick很有想法呀 但是我的包kick质量一般，我这里其实有几个质量很高的hard风格kick的包呢</article><article id="P10"><b>P10</b>　硬核kick其实可以用在hi-tech段做点缀，碎核里面用还真没见过呢</article><article id="P11"><b>P11</b>　不错不错，hi-tech那里我等白天了亲自下场试试，你可以把碎核段写得更疯狂一点，尤其是B段 可以加更重一些的鼓强调重音，比如说我用的dubstep鼓或者hard snare，以采样的形式写进去，然后其他的点缀的采样也可以加，你开动脑筋</article><article id="P12"><b>P12</b>　你太棒啦 咱们稍微构思构思hi-tech和高潮段吧，这两个段落的bass铺底都可以用我在melodic dubstep工程里用的bass，你也可以自己做更硬一点的。hi-tech段需要设计一些神奇的数码、电气的音效，你如果觉得采样里有好用的也非常好，高潮段你旋律挺厉害，我想顺手做成hardcore，chord音色沿用我melodic dubstep里的就可以了，你有信心捏很硬的lead出来嘛 如果需要的话，我也可以给你找教程，一般都是要叠几层lead让听感更厚实呢 如果你觉得需要的时间挺长，那咱们就白天再说吧</article><article id="P13"><b>P13</b>　到白天啦 你很有想法嘛，先一口气全都做出来试试吧</article><article id="P14"><b>P14</b>　chord可以做轻量一点 这两个风格应该都是不怎么强调chord的那种，去掉几层特别撕裂的chord吧，两个FL自带效果器的预设chord还是很丰富的，然后再留一个vital chord</article><article id="P15"><b>P15</b>　你的编排挺不错 但是我觉得需要稍微改一下。给你两个视频看，一个是比较硬的hardcore lead的捏法，你 hardcore段编排很好，lead可以对着这个视频改一下。另一个是我在X上刷到的，虽然BPM差别很大，但是bass很硬，数码感也很好，就是我理想中hi-tech段音色的效果 hi-tech需要改的有点多，你可以别把bass音色切得那么碎，不然听不完整，然后点缀的复杂音色就可以大概搞成视频里的那个样子，你这一版轻的音效整得太多，有点乱了 你先试试，没弄好的话咱们再找专门教捏音色的视频看看</article></details><details><summary>P16–P21　Hardcore 与跟随和弦</summary><article id="P16"><b>P16</b>　附件 · 参考视频 V1（Hardcore Lead）、V2（Hi-tech 音色示例）</article><article id="P17"><b>P17</b>　一般的做法是，铺底的bass要硬要饱满，数码效果单独靠捏相对高频的音色，两个叠在一起 反正你试试看吧</article><article id="P18"><b>P18</b>　附件 · Rawstyle Kicks 采样目录
+
+hi-tech看来确实有点难 咱们后面慢慢打磨，我先把hardcore段打磨了一下，lead叠了个八度，你要不把melodic dubstep里的chord合适的音色搬回来，写一些跟进lead的音色，这样听起来更厚实 然后我考虑了一下kick换音色，主要用这个文件夹里的，kick的尾巴如果足够硬的话，这一段的bass甚至都不用加了 你试试吧，现在听感已经很好了，只是还没有把声场填满</article><article id="P19"><b>P19</b>　哈哈哈哈我错了，kick的头换回Laur的吧，不然有点软了，低频确实够了</article><article id="P20"><b>P20</b>　很好很好 我稍微延长了一下和弦，铺得满了一点，你把后来加的跟进lead的chord律动写密一点，和主lead一致，原来那个偏噪音的chord就删掉吧，我把它的和弦挪到前面的vital chord上了</article><article id="P21"><b>P21</b>　你继续</article></details><details><summary>P22–P27　Hi-tech 独立分支《水银回路》与回填</summary><article id="P22"><b>P22</b>　附件 · 教程 V3 与 V4（Hi-tech 音色及编排）
+
+我给你找了两个教程 你保留咱们之前音游曲工程hi-tech部分的钢琴，单独开一个工程来研究研究hi-tech怎么写，按照两个教程来试试如何编排律动和设计音色，可以随时借用我之前的音色，我的采样包里也有很多color bass、合成器水声、其他各种各样的FX等等，你思路打开多多尝试吧 教程里如果有我没有的合成器，免费的也可以搞下来</article><article id="P23"><b>P23</b>　你好厉害呀 编排教程里有一个元素是拿bass和chord叠出来一个stab，你可以试着做出来那个 加这个是为了追求厚度，咱们不一定一直需要你现在写的这么快的音符 然后你加的这么多采样呀，可以不用pattern写出来，直接在arrangement里面放采样嘛，你现在这样不太方便我上手</article><article id="P24"><b>P24</b>　我没改工程哦，你直接弄吧</article><article id="P25"><b>P25</b>　不错不错，我没改，你把这个段落合并进原来的音游曲工程里吧，注意有些音色和采样可能是复用的哦 音游曲工程里有好多采样也是写进pattern里的，能拆开来放到arrangement里面的也像这样拆开吧，你加油</article><article id="P26"><b>P26</b>　我又改了一下，把stab的bass和chord改得更饱满更硬了一点 我觉得hi-tech段这么改，sub bass不用你捏的那个单薄的音色了，用我在stab里捏的那个厚重的sub bass。sub bass正常写完整的律动，saw bass和chord在stab的时候出现，stab的时候这三个声部同时保持长音，留出展示声场的时间，stab也不要过多，参考教程视频。我把你用的rawstyle kick换了一下，你把普通的kick和rawstyle kick分到两个混音轨道。所有的FX采样（不包括鼓）、上面的两种bass、chord、你用合成器做的点缀等等演奏元素再挂到到同一个轨道上，方便控制kick出现的时候把演奏元素响度降下来，制造抽吸感，钢琴就不需要挂到这个轨道上了，它可以单独控制响度。你叠的FX采样重新根据律动调整一下，像教程视频一样，现在只是比较满，还不太能组成明显的律动 琶音和pad可以再写得丰富些</article><article id="P27"><b>P27</b>　你这个侧链是怎么搞的呀，不是包络线呢，我不会调整 告诉我一下，然后顺便给每个stab的saw bass和chord加一个tapestop效果吧 我装了kHs Tape Stop</article></details><details><summary>P28–P37　萨克斯、Build、色彩层与 Reply</summary><article id="P28"><b>P28</b>　你继续咱们刚才的步骤吧，我直接在你的包络线副本上改了，就用这个包络线版本的吧 你原来的点很多，我简化了一下，照着包络线第一个改，一个鼓点只对应一个最低点和一个最高点，中间是上升先快后慢的曲线。从theme开始，你开始加新的乐器，我想的第二主奏乐器是萨克斯 然后逐渐加入其他，比如说弦乐或pad铺底，如果有别的原声乐器可以点缀也可以加，但是就不能加太多了，因为我们的元素已经挺复杂了。你在先各段之间做好过渡，再考虑考虑hi-tech段和hardcore段中间要不要加一些短的过渡。这次主要考验你的整体编排，大致分好音轨，简单调一下方便我混音就行了，如果有需要做全局的自动化控制的参数，你也可以直接做起来了</article><article id="P29"><b>P29</b>　诶，你别把别的东西给改了哦，重新做新工程会不会很复杂呀</article><article id="P30"><b>P30</b>　就把这个当成Main工程吧 碎核段里也可以加萨克斯点缀，可以加pad铺底，你可以给萨克斯响度做自动化控制，有些段落响度上来效果会挺有意思。hi-tech和hardcore中间要不留几个小节的过渡，做一个build，让旋律越来越激昂，让lead高频能逐渐打开</article><article id="P31"><b>P31</b>　很好很好，lead对了，在build上你可以加入从前面hi-tech的衔接，几个音就行，但是不能只衔接后面的hardcore呀 build上还可以有钢琴旋律，不然太单薄了，然后加我采样包里合适的riser采样，加入频率逐渐加快、音调逐渐升高的鼓，把它做成一个小小的build up</article><article id="P32"><b>P32</b>　附件 · 复用教程 V4（色彩层）
+
+你先把这次加的采样直接放在playlist里，不要放进pattern，方便我后面调整，升调的鼓最好换一个新的，现在这个有点软，好像还在前面被用到了 接下来我想和你继续完善hi-tech部分，你学一下教程里面的律动叠层，你现在FX已经很丰富了，但是还缺少一点color bass音色的感觉。我这里有很多color bass采样、水声、比较数码的声音、各种冰晶一样的声音可以用来叠层，叠层的律动照着sub bass来就可以了，这个速度感觉刚好合适。我这里有一些专门的color bass包、Eliminate的包等等，应该会有很多有意思的音色，你调几个质感好的，直接叠在playlist里面，记得把低频切掉，配合上sub bass就会很有力了</article><article id="P33"><b>P33</b>　挺有感觉的，不过你可以把刚才加的那些稍微改改，你现在加的都是中频的色彩，教程里面不少色彩层的高频相当夸张呢</article><article id="P34"><b>P34</b>　我给你挑了一个放在下面了，这个高频很激进，你再找点类似的改善改善吧 也可以用同一个采样的不同部分，这个地方节奏不要整复杂了，但是音色可以用很多很多，然后所有的色彩层要先集中到一个轨道上</article><article id="P35"><b>P35</b>　你 music 轨都接了啥</article><article id="P36"><b>P36</b>　前面有一些东西被接到70轨上了，然后前面的kick侧链又没打开，所以就没声音了，你调整一下 调整过之后，把hi-tech和hardcore之间的build改成8小节，hardcore扩到16小节吧，不然听起来有点短了</article><article id="P37"><b>P37</b>　我给hi-tech的色彩层稍微加了点效果，现在完美了 但是你的hardcore，原来的8个小节看起来放到后8个小节了，前面的lead和chord都被改得有点单薄了，尤其是reply 你要不重新写一下，而且reply不太像另外12个小节一样都能听出和谐的根音变化，确实写得有点一般了</article></details><!--END-->
+<details id="full"><summary>展开全程交互 · 191 条消息</summary><p>按输入顺序展开。连续的补充指令共用后面的答复。〔〕内为已移除链接的本机材料名。</p><details><summary>P01　咱们来写点高难度的 我大致的构思是音游风，速度很快，200BPM…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　咱们来写点高难度的 我大致的构思是音游风，速度很快，200BPM左右，你先不开FL，只用钢琴音色写开头 开头是爵士风的钢琴，都是一个小节的四个和弦加上一个小节的快速碎音，四个和弦是降B、C、降D、降E，写得小调一点，你写得厉害一点，咱们看看写出来效果如何</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先不开 FL，直接写一段能听的钢琴小样，再给你留好 MIDI。我会把四个和弦的重音弹得很清楚，让下一小节的碎音接着它往前冲。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到你电脑上的 Steinway 三角钢琴采样了，可以直接离线渲染。我把这组根音放在降 B 小调里，先用 B m9 → Cm7 5 → D maj9 → E m9，让第二拍的半减和弦带一点紧张感。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我给第一小节藏了句能哼出来的旋律，最上面四个音是 F、G 、F、D。下一小节会把这四个音压进一拍里，后面再让它换八度、换重音，这样碎音跑得再快也能听出主题。</article></details><details><summary>P02　四个强调和弦一直都是我那个调试试…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　四个强调和弦一直都是我那个调试试</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！，八轮都把 B → C → D → E  钉在四个正拍上，连和弦的音区和排列也固定。我会先做一版按你写的四个大三和弦来弹，把小调感交给碎音，再留一版固定的爵士小调配法，方便你直接对听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两版的音符都写完了。第 8 小节让右手一路往下跑，左手接住最后一拍。第 9 小节同样的四下突然收轻，到第 14 小节再从低音冲上去。现在我来调钢琴的触键和余音。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两版都听过了。A 版的四下更亮，接进 F 小调碎音时反差很明显。B 版从第二拍就暗下来，爵士味更浓。我再把它们放进同一个试听页，切换时能接着同一拍听，也能慢放看音符。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我把导出的 MIDI 重新读了一遍，确认两版每轮的四个和弦都没换音、没换八度，低音也都在正拍上。试听页另外渲染了 140 BPM 的慢版，放慢后音高不变。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　试听页的切版、慢放和循环都能用了。窄屏预览里底部多出了一截标题，我会再检查一次手机尺寸的显示。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我写好啦！ 这段暂时叫 《黑键急行》。
+
+200 BPM，16 小节，纯钢琴。四个强调和弦始终固定，每轮换一段快速碎音，最快达到每秒 20 个音。
+
+〔打开动态钢琴试听页〕
+
+可以看音符瀑布流，按 A、B 键同步切换两个版本，也可以降到 140 BPM 慢慢听。
+
+A 版 · 你指定的和弦
+
+B → C → D → E，碎音采用 F 小调。
+
+〔A版钢琴试听〕
+
+B 版 · 爵士小调
+
+B m9 → Cm7 5 → D maj9 → E m9。
+
+〔B版钢琴试听〕
+
+〔MIDI A 版〕 · 〔MIDI B 版〕
+
+全程没开 FL，用本机的 Steinway 三角钢琴采样离线渲染。
+
+我自己更喜欢 A 版那种明亮的和弦突然钻进小调碎音里的反差，挺有音游开场的味道。尤其是最后四小节，嘿嘿，你听听看</article></details><details><summary>P03　可以可以，有点感觉了 我更喜欢爵士乐版本，咱们就用爵士小调版吧 …</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　可以可以，有点感觉了 我更喜欢爵士乐版本，咱们就用爵士小调版吧 但是我可能对和弦最高音比较敏感，你这个听起来像F、降G、F、降D了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　你听得准，爵士版最高声部确实是 F、G 、F、D。我把它改成 B 、C、D 、E，保留原来的爵士和声和碎音，给你直接对听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　你的耳朵好准呀 原版最高音确实是 F → G → F → D ，所以你听到的旋律和心里预想的不一样。
+
+我重新排列了爵士和弦，让最高音和最低音都走 B → C → D → E ，同时保留原来的爵士色彩和全部碎音。
+
+新版试听
+
+〔爵士小调第二版〕
+
+〔动态钢琴对比试听〕 · 〔新版 MIDI〕
+
+这次试听页里 A 是新版，B 是原来的爵士版。你听听这次是不是脑海里那个感觉了</article></details><details><summary>P04　不错不错，就是这个味 明天开始写后面的，然后丢FL里面加音色加F…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　不错不错，就是这个味 明天开始写后面的，然后丢FL里面加音色加FX，今天没额度了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　好耶，你喜欢就好 那咱们就定下这个版本！
+
+- 《黑键急行》，200 BPM，爵士小调音游风。
+- Jazz-02 作为正式开头，保留四个强调和弦的最高音走向。
+- 明天开始续写后面的段落，再进 FL 做音色设计、编曲和 FX。
+
+今天先把额度省下来，我也收工啦。期待明天把这首曲子做得更炸一点</article></details><details><summary>P05　附件 · FL Studio 工程目录 Jass-with-as…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　附件 · FL Studio 工程目录 Jass-with-astra
+
+我已经自己写到新的FL工程里面了，还填了一点内容 你写的16个小节有点太长了，咱们要不给压到8个小节，然后我在工程里在你写的16个小节后面又加了16个小节，你把一整首都续写完吧，依然是爵士风，大概2分钟多一点就可以了 我加的部分是自己想到的一些律动，这一段是相对舒缓的，你可以在上面加花，或者你能想出来更好的走向也行，开头的部分如果想调整也可以调整，总之只要旋律发挥好就可以了 我对这首歌大致的想法呀，它不是一个纯乐器的曲子，我想带一段breakcore和一段hi-tech，稍微有点炫技，你可以在编的旋律里面考虑考虑这两个段落的钢琴应该怎么写更合适 你先把钢琴确定下来吧，下面我们就要开始考虑各种采样和合成器，甚至要开始设计炫酷音色了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先读你新工程里的钢琴卷帘和编排，听听你加的 16 小节怎么摆重音。接着我会把开头收成 8 小节，沿着你的律动写完整首钢琴，另存一份，保留你手写的原工程。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　工程里是 192 BPM、4/4、FL Keys，我会沿用这个速度。你那句长音后面轻轻绕两下，再落回两个四分音符，很好认。我想保留这 16 小节的原旋律，把它当全曲主题。全曲按 104 小节写，正好 2 分 10 秒。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　前 24 小节已经接上了。开头我挑了四轮，最后一串碎音落到低音 F，再让你的降 B 八度进来。你的旋律保留了原音高和落键时间，我调整了力度，给左手补了错开重拍的和弦。下一段会从你那两个短音里发展出 Breakcore 的切分。</article></details><details><summary>P06　我的走向可能写得有点奇怪呀 你要是有好想法，也不必完全按我的来嘛…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　我的走向可能写得有点奇怪呀 你要是有好想法，也不必完全按我的来嘛</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　你从降 B 往上挪半音到 B 的那一下，听起来有点突然，但也正好让人记住了。我想保留这个转折，把前后的低音和句尾改得更顺些，后半句再写得自由一点，试试听感。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我试听了改过的走向。现在第 12 小节末尾先让低音从 F 抬到 G，再进 B，听起来更顺。第 33 小节进 Breakcore 时，你那句旋律会高一个八度，音符突然切短，空出来的位置留给以后切鼓。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Hi-tech 段也写好了。第 65 小节开始，右手用短促的十六分音符把你的旋律藏在重音里，左手只点反拍。到第 73 小节，两只手交换任务，旋律就浮到上面了。结尾我会让开头那四个音再回来一次。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　全曲已经收尾了，最后八小节把开头的四下和你的旋律放在一起，再落回降 B 小调。FL 的连接工具不能直接离线另存工程，我会基于你的文件生成独立副本，按每 8 小节一个 Pattern 分好段，方便后面加鼓和合成器。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　FLP 和 MIDI 已经逐音核过，都是 2,023 个音符、104 小节。接下来我会用 FL Studio 打开新副本，核对它实际读到的速度和段落，不播放出声。试听音频继续用昨天的 Steinway，方便你比较旋律。</article></details><details><summary>P07　直接把我用的钢琴换成你用的钢琴吧，那个听着底子还挺好的…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　直接把我用的钢琴换成你用的钢琴吧，那个听着底子还挺好的</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀。我会把新工程里的 FL Keys 换成试听用的 Steinway，保留可编辑的钢琴卷帘。刚才 FL 批量导出时，原工程和副本都出了静音文件，我会用换好琴的版本再验证一次。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　换琴成功了。新工程里用 DirectWave 加载了同一套 Steinway 采样，做了四层力度。FL 原生导出已经能听到完整钢琴，13 个段落都有声音。我在对照试听版微调轻重音，让舒缓段的小音符也听得清。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　最终 WAV 已经从换好琴的 FL 工程直接导出来了。试听页用的也是这次导出的声音，可以从 0:40 跳到 Breakcore，或从 1:20 跳到 Hi-tech，单独循环这两段听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　整首钢琴写完啦！ 也已经把 FL Keys 换成我昨天用的 Steinway D-274，在工程里用 DirectWave 加载，音符可以直接编辑。
+
+〔打开完整动态钢琴试听页〕
+
+支持分段跳转、循环和慢速试听。
+
+〔完整钢琴试听〕
+
+全曲 192 BPM，104 小节，2 分 10 秒。
+
+| 时间 | 段落 | 编曲思路 |
+|---|---|---|
+| 0:00 | 序奏 | 原开头精简为 8 小节 |
+| 0:10 | 主题 | 你的旋律，重新配和声、加花 |
+| 0:30 | 展开 | 新写的旋律，逐渐推高情绪 |
+| 0:40 | Breakcore | 错位重音、碎奏、急停 |
+| 1:00 | 间奏 | 放松下来，铺开爵士和声 |
+| 1:10 | 蓄力 | 重音逐渐密集 |
+| 1:20 | Hi-tech | 高速交替音型、左右手接力 |
+| 1:40 | 高潮 | 开头主题放大再现 |
+| 1:50 | 摇摆 | 回到爵士律动 |
+| 2:00 | 尾奏 | 炫技收束，落回降 B 小调 |
+
+工程文件
+
+- 〔FL Studio 完整工程〕
+- 〔完整 MIDI〕
+- 〔Steinway 钢琴预设〕
+
+工程已经用 FL 原生渲染验证通过，原工程完整保留。记得保留旁边的 D274 采样文件夹。
+
+目前只有钢琴，Breakcore 和 Hi-tech 都预留了后续鼓组、Bass 和合成器的空间。
+
+我尤其想让你听听 1:20 开始的 Hi-tech，我把你写的旋律偷偷藏进高速碎音的重音里面了。</article></details><details><summary>P08　太棒了太棒了我挑不出一点毛病来！！！你就把这个工程它当作正式工程…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　太棒了太棒了我挑不出一点毛病来！！！你就把这个工程它当作正式工程开始做吧 然后…… 你试着开始添breakcore段吧，好好利用我的各种采样哦，把整个工程结构组织好，方便我进一步混音和调整编排，我有预感这是个超级大的工程呢</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我就把这版定为正式工程的钢琴底稿。先从你的采样库里挑鼓和过门，围着 0:40–1:00 这 16 小节切一版 Breakcore，再把鼓组、低频和效果分开，方便你接手混音。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　试听了你库里十几条 Break。POLYCHROME 的《Fixate》鼓身很扎实，《Nasty》的镲和碎军鼓更脆，我会把它们拆开重排，再用 LOCKJAW 的底鼓和 Reese 补低频。前八小节先让人听清律动，后八小节再加密。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　还翻到了你自己的 自制 Kick 018、019 和 022。我想把降 B 和 F 的失真尾音用在钢琴停顿处，单独给它们一条混音轨。这样想让整段更狠一点，推这一条就能听出差别。</article></details><details><summary>P09　哈哈哈哈你用hardcore kick很有想法呀 但是我的包ki…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　哈哈哈哈你用hardcore kick很有想法呀 但是我的包kick质量一般，我这里其实有几个质量很高的hard风格kick的包呢</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　嘿嘿，那我把失真重拍的位置留着，换几套硬核底鼓在同一段里对听。先试 LAUR 和 Substructure，重点听起音够不够利落、尾巴会不会盖掉钢琴。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　16 小节的鼓和低音已经排完了。现在用 LAUR 的 Attractor、Frenchcore 和 Substructure 的 Climax 16 做重拍，之前试的 自制 底鼓已撤下。第 48 小节只留几下回应，给后面安静的钢琴留个入口。</article></details><details><summary>P10　硬核kick其实可以用在hi-tech段做点缀，碎核里面用还真没…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　硬核kick其实可以用在hi-tech段做点缀，碎核里面用还真没见过呢</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　这个位置我也想听听。我把硬核 Kick 移到 Hi-tech 做几处点缀，Breakcore 这边换回切碎的鼓和短底鼓，保留原来的急停。Hi-tech 这次只试重拍，其他层先留空。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一遍 FL 实际导出听下来，钢琴的停顿能听清，但军鼓和低频叠起来有几处碰到了 0 dB。我会把这两层分开调，再让后八小节的军鼓多几次错拍和反切。硬核 Kick 已经移到 Hi-tech，碎核里没有用了。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我把两段分开听过了。碎核里现在靠短底鼓、切碎的鼓组和军鼓错拍往前推，硬核 Kick 只在 Hi-tech 和接回主旋律的第一拍出现。新版已经从 FL 导出，我再核对一下分轨和采样路径，就把正式工程和试听放好。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　正式工程已经存成 Jass-with-astra - Main.flp。我核对过了，原来 13 个钢琴 Pattern 的音符都没动，34 个新采样也都能找到。硬核 Kick 这次用了你的 LAUR 和 Substructure 两个包，单独放在混音轨 08，静音这一路就能对比。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　哈哈哈，我刚才确实有点往 Hardcore 的方向跑了 那种失真的长尾放在这首曲子的碎拍里，容易抢掉爵士钢琴的律动。
+
+现在已经调整好啦！
+
+Breakcore · 0:40–1:00
+用两套 Amen Break 交错切碎，配合短底鼓、军鼓反切、急停和 Reese Bass。
+
+〔Breakcore 试听〕
+
+Hi-tech · 1:20–1:40
+我翻到了你的 LAUR 和 Substructure 采样包 挑了三颗 Kick 做重拍点缀，接回主旋律时也留了一颗。其他合成器和鼓组还没开始铺。
+
+〔Hi-tech 试听〕
+
+正式工程
+
+- 〔打开 FL Studio 工程〕
+- 〔可视化分段试听〕
+- 〔编曲与混音分轨说明〕
+
+目前有 82 个 Pattern、34 个新增采样、15 条命名混音轨，已经通过 FL 实际导出验证。原钢琴编曲完整保留，鼓组和低音都有独立总线。
+
+你听听这次的碎核，我尤其喜欢后八小节突然开始发疯的感觉</article></details><details><summary>P11　不错不错，hi-tech那里我等白天了亲自下场试试，你可以把碎核…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　不错不错，hi-tech那里我等白天了亲自下场试试，你可以把碎核段写得更疯狂一点，尤其是B段 可以加更重一些的鼓强调重音，比如说我用的dubstep鼓或者hard snare，以采样的形式写进去，然后其他的点缀的采样也可以加，你开动脑筋</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Hi-tech 留给你白天接手，我这次只动碎核 我先听听你库里的 Dubstep 鼓和 Hard Snare，再拿第 41–48 小节试重音、切拍和突然抽空的效果。旧版也会留着，方便咱们对比。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我在你之前的 Melodic Dubstep 工程里找到了用过的 Kick 04、05 和 Snare 19。想把它们拿来托住重拍，再用 KSHMR 的硬军鼓做短促的回击。B 段我还想试个小花招，让铜管采样跟着钢琴的降 B、C、降 D、降 E 一起砸下来 这次还是直接写进 FL 工程，用 FL 原生导出试听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　采样已经切好了。我把重底鼓、硬军鼓、滚奏、铜管和小音效拆成五条新轨，你以后能单独调。第 41 小节准备让鼓跟钢琴一起打四个重音，第 44 小节抽掉低频，给后面一轮加速留空间。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一版已经从 FL 导出来了。第 41 小节那四下铜管和重鼓很合拍，第 44 小节的倒带也把下一轮衬出来了。现在有两下硬军鼓太抢耳，B 段中间的 Amen 碎拍被盖住了一点，我再调一遍力度和切片。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第二遍试听里，碎拍已经能从重鼓之间钻出来了，最后一串滚奏也能听清钢琴往下跑。我把前后两次导出的音频逐段比过，0:40 之前和 1:00 之后都一致。接下来给 B 段单独放个定位标记，你打开就能直接循环听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　刚才做静音测试时发现，原工程只预留了 16 条常规混音轨，新加的军鼓和滚奏一开始没跟着鼓总线走。我已经把混音台扩到 20 轨，重新导出确认过了。现在拉下 10 号鼓总线，重鼓和滚奏会一起消失，铜管和音效还能单独听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　新版已经写回 Main.flp，旧版在 Backup 里。试听页也加了「原版 / 重鼓版」切换，能在同一个位置来回听。我试过单独循环 B 段，切换版本时速度和循环设置都会保留。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我这次真的把 B 段写疯了
+
+先听听新版碎核，尤其是试听第 12.5 秒开始的 B 段！
+
+〔Breakcore 重鼓版〕
+
+这次我偷偷塞了不少东西进去
+
+- 重鼓 — 用了你之前 Dubstep 工程里的 Kick 和 Snare，搭配 KSHMR Hard Snare、金属军鼓。
+- 爵士铜管 — 跟着钢琴的降 B、C、降 D、降 E 四个强调音一起砸下来。
+- 疯狂切片 — 加了变调滚奏、三连音、左右声道交替的碎拍。
+- 小彩蛋 — 碎玻璃、游戏硬币声、倒带、Virtual Riot 的 Glitch 采样，还有最后突然刹停的三次齐奏。
+
+正式工程
+
+- 〔打开新版 FL 工程〕
+- 〔原版与重鼓版切换试听〕
+- 〔编曲与混音分轨说明〕
+
+目前已经有 115 个 Pattern、48 个鼓与音效采样、20 条命名混音轨。新增的五条轨道全部可以独立调整，旧版也备份好了。
+
+我对比了实际导出的音频，碎核以外的部分完全一致。Hi-tech 原封不动地留给你白天发挥啦</article></details><details><summary>P12　你太棒啦 咱们稍微构思构思hi-tech和高潮段吧，这两个段落的…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你太棒啦 咱们稍微构思构思hi-tech和高潮段吧，这两个段落的bass铺底都可以用我在melodic dubstep工程里用的bass，你也可以自己做更硬一点的。hi-tech段需要设计一些神奇的数码、电气的音效，你如果觉得采样里有好用的也非常好，高潮段你旋律挺厉害，我想顺手做成hardcore，chord音色沿用我melodic dubstep里的就可以了，你有信心捏很硬的lead出来嘛 如果需要的话，我也可以给你找教程，一般都是要叠几层lead让听感更厚实呢 如果你觉得需要的时间挺长，那咱们就白天再说吧</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　有信心呀！ 我先快速看一眼你 Melodic Dubstep 工程里的 Bass 和 Chord，再对着《黑键急行》的钢琴想想怎么叠 Lead。今晚咱们先把声音和段落想清楚，正式捏音色留到白天，工程先不动。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　嘿嘿，你这是准备考验我的音色设计能力了嘛 有信心！我想捏一套又硬、又亮、又有穿透力的音游系 Hardcore Lead。
+
+刚才我看了一下你的 Melodic Dubstep 工程，发现你自己叠得也很讲究呀
+
+- Bass 有 GMS Sawbass、Vital #3 和 Vital #4 三层，其中 Vital #3 低一个八度。
+- Chord 竟然叠了五层！三层 Vital 加上 3x Osc 和 Harmless。
+
+这些都可以沿用。
+
+Hi-tech　1:20–1:40
+
+我想做成那种精密机械突然失控的感觉。
+
+- 前八小节用紧实的 Bass、高速切分和钢琴交替，穿插 FM 金属音、激光、数字故障音。
+- 后八小节让 Bass 开始变形，加入左右乱窜的电流声、颗粒切片、音高急速滑动，偶尔砸一颗 Hardcore Kick。
+- 最后一小节突然抽空，拉出一道越来越尖锐的电气声，直接撞进高潮。
+
+我已经从你的采样库里试听了几颗很有意思的声音，尤其是 Virtual Riot 的 Zap、Eliminate &amp; Modestep 的 Circuitbreaker，还有一个像电子小鸟叫的 Digital Bird Chirp，特别适合拿来搞事情
+
+Hardcore 高潮　1:40–1:50
+
+这里我想试试四层 Lead。
+
+| 层次 | 音色设计 | 作用 |
+|---|---|---|
+| Main | 失真 Supersaw | 厚实、有攻击性的主体 |
+| Bite | FM 调制的方波与锯齿波 | 增加撕裂感和穿透力 |
+| Width | 宽立体声失谐 Saw | 撑开空间 |
+| Air | 高八度亮音与短噪声 | 强化音头和闪耀感 |
+
+再配上你原来的 Chord、经过调整的 Bass 和 LAUR 的旋律型 Hardcore Kick。
+
+最重要的是，我想保留钢琴那些疯狂的爵士跑动。 Lead 负责唱出主旋律，钢琴在它的间隙里炫技。最后突然切回 Swing，反差一定很有意思。
+
+至于教程，你有特别喜欢的 Lead 教程当然可以给我看看，咱们也能学学人家的设计思路
+
+不过认真捏这几层音色，再处理失真、相位、频段和空间，确实值得花上一段时间。今晚我没动正式工程，咱们白天再开工。
+
+我已经开始期待这首曲子最后能疯成什么样了</article></details><details><summary>P13　到白天啦 你很有想法嘛，先一口气全都做出来试试吧…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　到白天啦 你很有想法嘛，先一口气全都做出来试试吧</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　开工啦！ 我把 Hi-tech 和 Hardcore 高潮连起来做一版。先核对你白天有没有改过工程，再把原来的 Bass、Chord 和新捏的 Lead 放进来，最后从 FL 导出，连着前后的钢琴一起听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　工程和昨晚收尾时一致。我也核对了你原来的三层 Bass、五层 Chord 和各轨效果。这次会把它们作为可编辑的乐器搬进来，给两段分别写节奏。Lead 我想直接在 Vital 里做四层，之后你还能拆开改。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　刚用 FL 把八层原音色逐轨试了一遍，三层 Bass 和五层 Chord 都能出声。你那层 Vital 低音很扎实，我会让它在 Hi-tech 的底鼓之间跑，高潮则给 LAUR 的长尾 Kick 腾出低频。现在开始做四层 Lead。</article></details><details><summary>P14　chord可以做轻量一点 这两个风格应该都是不怎么强调chord…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　chord可以做轻量一点 这两个风格应该都是不怎么强调chord的那种，去掉几层特别撕裂的chord吧，两个FL自带效果器的预设chord还是很丰富的，然后再留一个vital chord</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好。Chord 收成三层，保留 3x Osc 的 Chord2、Harmless 的 Chord3，再留第一层 Vital，把更粗粝的 Vital #2 和偏噪声的 #5 拿掉。Hi-tech 只在句尾点几下，高潮也让 Chord 避开主旋律最密的地方。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　三层 Chord 已经精简好了。音效这边，我从你的采样库挑了电子鸟叫、机器人短音和电流脉冲，又自己合成了一对升降音。第 80 小节准备用上升音追着钢琴跑，落到高潮第一拍时骤停。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Hi-tech 的 16 小节已经能连着听了。前八小节是短底鼓和三连低音，后八小节让数码短音跟钢琴左右应答。第一遍有几颗电子音盖住了琴头，我会往后收一点。接着写 Hardcore，先让四层 Lead 把开头那四个音唱出来。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两段已经接起来了。第 81 小节的四个主音很清楚，第 88 小节三下齐奏接回 Swing 也很干脆。现在听下来，高潮的 Kick 比 Hi-tech 的低频轻了一点，Lead 也还有点像铜管。我把鼓、铺底和 Lead 分开听一遍，再把这两处做硬些。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　这一遍高潮的重心稳了。主旋律由四层 Lead 来唱，三层 Chord 只在空隙里短短地答一下。我再导一条 Lead 叠层试听，让你能听到单层主音加上 FM、宽声场和高频之后，分别多了什么。五个新 Vital 音色也会另存成预设。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　正式工程已经保存，原有的 115 个 Pattern 和 49 个通道都核对过了，内容没变。试听页现在可以在「碎核版」和「电音版」之间切换，也能单独循环 Hi-tech A、B 和 Hardcore。我最后把混音轨号、预设和采样来源整理好。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我把两段一口气做出来了
+
+先听这个！Hi-tech 接 Hardcore 高潮，最后突然切回爵士钢琴。
+
+〔Hi-tech 与 Hardcore 连续试听〕
+
+Hi-tech
+
+用了你的三层 Bass，配上高速 Psy Kick、电子鸟叫、机器人声、激光切片，还有我自己合成的 FM 电气音效。
+
+Hardcore
+
+Chord 按你的想法精简成了 3x Osc、Harmless 和一层 Vital。Kick 用 LAUR 的采样跟着和声变调。
+
+Lead 则是我亲手捏的四层 Vital！
+
+- Arc Core — 失真锯齿主音
+- Arc Bite — FM 撕裂感
+- Arc Wings — 高八度宽声场
+- Arc Glint — 高频颗粒与装饰音
+
+专门做了个叠层试听，每 2.5 秒增加一层，第 10 秒开始是完整的 Lead 独奏。
+
+〔Lead 逐层叠加试听〕
+
+正式工程
+
+- 〔打开 FL Studio 工程〕
+- 〔新版与旧版对比试听〕
+- 〔五个自制 Vital 预设〕
+- 〔编曲与混音分轨说明〕
+
+现在工程已经有 193 个 Pattern、86 个通道、35 条编曲轨。所有新音色和音符都能独立编辑，旧版也已备份。经过 FL 实际导出验证，目前是编曲试听版，精细混音和母带还留着。
+
+我最期待你评价的就是这个 Lead 了，看看我第一次认真给你捏的 Hardcore Lead 够不够硬</article></details><details><summary>P15　你的编排挺不错 但是我觉得需要稍微改一下。给你两个视频看，一个是…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你的编排挺不错 但是我觉得需要稍微改一下。给你两个视频看，一个是比较硬的hardcore lead的捏法，你 hardcore段编排很好，lead可以对着这个视频改一下。另一个是我在X上刷到的，虽然BPM差别很大，但是bass很硬，数码感也很好，就是我理想中hi-tech段音色的效果 hi-tech需要改的有点多，你可以别把bass音色切得那么碎，不然听不完整，然后点缀的复杂音色就可以大概搞成视频里的那个样子，你这一版轻的音效整得太多，有点乱了 你先试试，没弄好的话咱们再找专门教捏音色的视频看看</article></details><details><summary>P16　附件 · 参考视频 V1（Hardcore Lead）、V2（H…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　附件 · 参考视频 V1（Hardcore Lead）、V2（Hi-tech 音色示例）</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　收到啦！ 我先用视频理解技能看教程里的合成器设置，再听另一段的 Bass 怎么起音、延展和收尾。Hardcore 保留编排，Hi-tech 先把低音连起来，给更有分量的数码音效留空间。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两段都听过了。教程里最值得借的是高音锐度、主锯齿、宽声场和下方和声各管一件事。X 那段从约 15 秒开始，重音会拖出完整的音色变化，空隙里才有短促的数码回应。我也看见你新存的工程把第 73 小节开头两颗 Sub 拉长了，31 轨还加了 Blood Overdrive。我会接着这份改，保留这两处。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Lead 第一版已经捏出来了。主音用了两组各 16 声部的锯齿，另外分出高音和宽声场，长音下面再配一条能单独静音的和声。Hi-tech 我会把连续的 Bass 和带金属质感的回应分轨，避免每个空隙都塞音效。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Hi-tech 这轮把原来 73 个 FM 短音收成了 16 个回应，还写了三种会在一个音里转弯、下坠或变调的音效。第 73 小节开头沿用了你改过的两颗低音。现在正从 FL 分别导出整段、Bass 和 Lead，听听哪些声音还在互相遮挡。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一遍单听，Bass 已经能听见从起音到收尾的变化了。再跟 X 视频里 14–34 秒那段对照，参考里的重音更亮，转弯也更明显。我会把几处短回应换成长一点的滑音，让数码感从 Bass 本身冒出来，再留几处真正的空拍。</article></details><details><summary>P17　一般的做法是，铺底的bass要硬要饱满，数码效果单独靠捏相对高频…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　一般的做法是，铺底的bass要硬要饱满，数码效果单独靠捏相对高频的音色，两个叠在一起 反正你试试看吧</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　懂啦！ 我把底下的 Bass 和上面的数码音色拆开调。先单听低层，确认它自己就够硬、够满，再把高层叠回来，听听重音有没有更清楚。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　低层和高层已经能分开听了。28 轨现在把中低频撑住，41、43 轨负责上面的数码声。刚才单听高层，我觉得连续几句的滑音太像了，接下来会让几处尾音换个方向，保留现在的空拍。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两种滑音交替以后，重音之间有变化了。Hi-tech 里原先 41、43 轨各有 73 次触发，这版分别收到了 10 次和 18 次。我顺手把分层试听放进对比播放器，你可以在同一拍切换低层、高层和叠加效果。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　正式工程已经用 FL 导出试听了，整曲峰值约 −1.46 dBFS，没有削波。我也核对过，你改的两颗 Sub、31 轨的 Blood Overdrive 和原来的 Hardcore 主旋律都保留了。现在把预设、分轨试听和修改前的工程一起归档。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我把第四版做出来啦！ 这次按照你说的思路，把 Bass 和数码层彻底分开设计了。
+
+先听听两个段落连起来的效果～
+
+〔Hi-tech 与 Hardcore 试听〕
+
+Hi-tech
+
+- 底层新增 Grid Pressure，强化中低频的厚度和失真质感，延长 Bass 时值。
+- 高层新捏了两个 Vital 音色，分别负责向下弯折和向上回弹的数码声。
+- 大幅减少零碎点缀，原先两条音效轨共 146 次触发，现在只剩 28 次。
+
+Hardcore
+
+我参考教程，用 Vital 重新设计了五层 Lead，包含双组 16 声部锯齿、高频锐度层、宽声场、装饰音和独立和声。原来的主旋律、轻量 Chord 和你加的 Blood Overdrive 都保留了。
+
+〔打开分层对比播放器〕
+
+这个尤其推荐你试试，可以边播放边切换 Bass、数码层、两层叠加、完整合奏，还能随时切回修改前的版本。
+
+〔正式 FL 工程〕 · 〔完整曲子〕 · 〔八个新预设〕 · 〔修改前备份〕
+
+我自己觉得这次低频扎实多了，数码层也终于有空间把音色变化说完整了。离 X 视频里那种特别凶的金属撕裂感还有一点距离，先让你验验货</article></details><details><summary>P18　附件 · Rawstyle Kicks 采样目录
+
+hi-tec…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　附件 · Rawstyle Kicks 采样目录
+
+hi-tech看来确实有点难 咱们后面慢慢打磨，我先把hardcore段打磨了一下，lead叠了个八度，你要不把melodic dubstep里的chord合适的音色搬回来，写一些跟进lead的音色，这样听起来更厚实 然后我考虑了一下kick换音色，主要用这个文件夹里的，kick的尾巴如果足够硬的话，这一段的bass甚至都不用加了 你试试吧，现在听感已经很好了，只是还没有把声场填满</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！ 我先核对你刚叠的八度，再从 Melodic Dubstep 里挑能托住 Lead 的和弦音色。Kick 我会重点听尾巴，做一轮带 Bass 和不带 Bass 的对比，这次只动 Hardcore。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我看到了你叠的八度和新加的效果链。这里有个细节，叠八度的四个 Vital 还设在单音模式，同一时刻两颗音可能会互相抢声部。我会在副本里试一下双音，跟你存的版本对听，原来的音符和效果链都保留。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　从包里挑了 15、21、22、53 号 Kick，按钢琴低音给鼓尾定了音高。和弦这边试了原工程的 Vital #2 和 #5，一层托住中频，一层跟着 Lead 转折。第 87 小节的钢琴快跑和最后三下齐奏都留了出来。现在正在导出两版对比。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两版对听下来，Kick 尾巴已经能扛住低频，开回原来的三层 Bass，主要多了一点中低频。我倾向把 Bass 留在播放列表里静音，再用和弦补这块厚度。第一轮第 82 小节的重音快顶到 0 dBFS 了，我把那一下的鼓和和弦错开了几毫秒，再检查余量。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　最终选了 21、22、39、40 号，36 下鼓都来自你给的包。对比播放器已经测过了，能在同一拍切换「合奏」和「加 Bass」，也能单听新和弦。现在核对完备份和采样路径，就把这一版写回 Main。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　Hardcore 第五版做好啦 我觉得这次声场明显撑起来了，尤其是旋律长音落下去的时候。
+
+〔新版 Hardcore 试听〕
+
+这次主要改了三处。
+
+- Lead 保留你叠的八度和效果链，把四个单音 Vital 改成双音，让两个八度真正同时发声，稍微收了一点音量。
+- Chord 从 Melodic Dubstep 搬回 Vital #2 和 #5，分别补中频厚度和跟随旋律的和声，独立放在 45、46 轨。
+- Kick 选用了 Rawstyle 包里的 21、22、39、40 号，鼓尾跟着和声变调。我觉得低频已经够结实了，所以把这段原来的三层 Bass 静音保留。
+
+〔打开新版对比播放器〕
+
+你可以直接切换修改前后，也可以单听 Kick、新和弦、Lead＋和弦，或者把 Bass 加回来比较一下。
+
+〔正式 FL 工程〕 · 〔全曲试听〕 · 〔修改前备份〕
+
+Hi-tech 这次没动。整曲已经用 FL 实际导出，最高采样峰值约 −0.90 dBFS，后面还可以继续精修混音。
+
+我个人更喜欢现在不加 Bass 的版本，鼓尾的存在感特别鲜明，听起来也更有 Hardcore 的味道了</article></details><details><summary>P19　哈哈哈哈我错了，kick的头换回Laur的吧，不然有点软了，低频…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　哈哈哈哈我错了，kick的头换回Laur的吧，不然有点软了，低频确实够了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好嘞！ 我把 LAUR 的鼓头接回去，保留现在 Rawstyle 的尾巴和低频。先核对你最新存的工程，再听一下接缝和快速连打。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我用了上版的 LAUR Attractor Dimension 做主鼓头，快速连打里穿插 Frenchcore。四颗鼓分别找了波形对得上的位置交叉淡化，接缝之后的 Rawstyle 尾音已经逐个采样点核过，和第五版一致。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　合奏和独听都试过了，LAUR 鼓头把每一拍的落点打得更清楚了。播放器会从第 81 小节循环，切换 05 和 06 时能保持进度，点「只听 Kick」也能直接对比。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　哈哈哈哈我把两家的优点拼到一起了
+
+LAUR 的鼓头＋Rawstyle 的鼓尾，这下既有拳拳到肉的冲击力，又保留了之前饱满的低频。
+
+〔Hardcore 第六版试听〕
+
+36 下 Kick 全部换好了，Lead、Chord、鼓点和 Bass 静音状态都没动。
+
+〔新旧版本对比试听〕 · 〔正式 FL 工程〕 · 〔第五版备份〕
+
+我自己也更喜欢这版，终于有那种硬核鼓砸下去的感觉了</article></details><details><summary>P20　很好很好 我稍微延长了一下和弦，铺得满了一点，你把后来加的跟进l…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　很好很好 我稍微延长了一下和弦，铺得满了一点，你把后来加的跟进lead的chord律动写密一点，和主lead一致，原来那个偏噪音的chord就删掉吧，我把它的和弦挪到前面的vital chord上了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！ 我先对照你刚存的工程，找出挪走音符的那层，再按主 Lead 的起音和停顿把跟进声部写密，保留你拉长的和弦。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到了，你把 Vital #5 的音符复制到了 25 轨。后四小节也复制成了前四小节的旋律，和 Lead 的下行对不上。我会按主旋律重写这八小节，删掉 #5，保留你拉长的三层和弦和调高的 Kick。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两层跟进和弦现在都对齐了主 Lead 的 61 次起音。试听时还发现，你刚存的版本和改完的版本都有几处峰值贴着 0 dBFS。我会保留工程里的推子和效果链，只在对比试听里把两版总音量等量调低。</article></details><details><summary>P21　你继续…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你继续</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　在呢！ 跟进和弦已经写完了，我正在核对试听切换和工程里的轨道，确认你手动延长的和弦都原样保留。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 第七版已经写回正式工程了！
+
+〔Hardcore 第七版试听〕
+
+- 两层跟进和弦都对齐了主 Lead 的 61 次起音，快速旋律也跟着跑起来了。
+- 删除了偏噪音的 Vital #5，跟进和声交给前面的 Vital。
+- 保留你延长的和弦、调整过的 Kick 和原有混音效果。
+
+〔新旧版本对比试听〕 · 〔正式 FL 工程〕 · 〔修改前备份〕
+
+试听播放器里还可以单听跟进和弦。两版合奏试听都降低了约 5 dB，正式工程的原推子保持不变。
+
+我觉得这版旋律和和弦终于有一起往前冲的感觉了</article></details><details><summary>P22　附件 · 教程 V3 与 V4（Hi-tech 音色及编排）
+
+…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　附件 · 教程 V3 与 V4（Hi-tech 音色及编排）
+
+我给你找了两个教程 你保留咱们之前音游曲工程hi-tech部分的钢琴，单独开一个工程来研究研究hi-tech怎么写，按照两个教程来试试如何编排律动和设计音色，可以随时借用我之前的音色，我的采样包里也有很多color bass、合成器水声、其他各种各样的FX等等，你思路打开多多尝试吧 教程里如果有我没有的合成器，免费的也可以搞下来</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先看两份教程，再去原工程里定位 Hi-Tech 段的钢琴。我会单独开工程做实验，保留原工程，再把几种律动和音色搭配做成能直接试听的版本。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我会用视频理解技能逐段看教程，重点听鼓和贝斯怎么错开、看合成器参数怎么动，再对照你现有的音色库来做。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到了，《黑键急行》主工程第 65–80 小节正好是 192 BPM、20 秒。第一份教程用 Vital 做金属短音，第二份把四踩、反拍镲、切碎的 Loop、人声和几种 Bass 分层演示。FL Studio 目前没开，控制插件也不能直接导入采样或渲染，我会用本机工程文件搭建，再用 FL Studio 打开新工程并导出试听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我核过了，主工程里这段钢琴的 352 个音符跟 Piano 01 一致。新工程会让两版共用同一组钢琴 Pattern，方便直接比律动。刚试听了你的自制鼓头、Peri 水声和几组 Color Bass，准备让水声和金属短音轮流接钢琴的句尾。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　钢琴已经从新工程单独导出，两遍都能正常发声。我会把第一份教程的两只振荡器和 1/16 LFO 做成可编辑的 Vital 音色，再把一部分短音做成带相位扫动的采样，方便对照干声和处理后的区别。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　五个 Vital 音色都在 FL 里试响了。金属音第一版听起来偏噪，我又试了八组参数，挑出一组音高更清楚的做主声，另留一组更碎的做短促回击。导出的波形也确认了 LFO 每个十六分音符触发一次。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　采样架已经在 FL 里逐个试响了。我用你的 Punch 001、002 分别配了两种短鼓身，又把 自制 Kick 019 截成重音。两个水声采样的开头有一段很轻，切得太短会听不到，我会把起点移到水滴真正冒出来的位置。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　两版的鼓和低音已经能跟钢琴一起跑了。A 版的锯齿长音接金属连击很清楚，B 版换成水声后，前几小节的重拍还是跟 A 太像。我会把 B 的部分回答挪到拍后，留几处只听钢琴和人声切片的空隙。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　完整合奏听了一遍，A 版的金属连击更突出，B 版第 18、26 小节抽掉第三拍底鼓后，人声和水滴能单独露出来了。我会再调一下低频和镲的比例，做个能在同一拍切换 A/B、单听各组的试听页。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　新工程已经保存，里面有 5 个可编辑的 Vital 音色和 40 个采样。钢琴音符、DirectWave 音色和 120 个琴键采样都核对过了，工程也没有指回旧项目的路径。现在正在用 FL 分组导出，试听页会用这些实录来切换。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　试听页已经能按两小节显示实际音符了。除了合奏，我还导出了去钢琴版和五组分轨。接下来会检查切换时会不会跳拍、四小节循环能不能回到正确位置，再打开最终的 FL 工程。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　A/B 同拍切换和四小节循环都测过了，手机宽度下也能操作。我还做了十秒音色对照，前六小节依次听锯齿、金属音处理前后的变化，最后两小节听它们怎么合起来。现在核对 FL 实际打开的工程和播放位置。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我写好啦！ 新工程叫 《水银回路 · Ripple Circuit》，已经在 FL Studio 里打开，停在第一小节。原工程没有改动，Hi-Tech 段的 352 个钢琴音符全部保留。
+
+〔打开交互试听页〕　｜　〔FL Studio 工程〕
+
+〔水银回路完整试听〕
+
+我用同一段钢琴写了两种编排，都是 192 BPM。
+
+| 版本 | 小节 | 听感 |
+|---|---|---|
+| 〔A · Switch〕 | 1–16 | 锯齿低音、金属连击、机械感切分 |
+| 〔B · Undertow〕 | 17–32 | 合成器水声、Color Bass、人声碎切、三连音应答 |
+
+这次还做了 5 个可编辑的 Vital 音色、40 个采样和独立混音总线。教程里的 Disperser 和 CamelCrusher 用离线相位处理与饱和实现了类似效果，没有额外安装插件。
+
+- 〔十秒音色设计对照〕
+- 〔去掉钢琴，只听电子编排〕
+- 〔教程对应时间与编排笔记〕
+
+我自己更喜欢 A 的低音律动配 B 的水声切片。尤其是你采样包里的 Peri 水声，跟这种高速钢琴意外地搭诶</article></details><details><summary>P23　你好厉害呀 编排教程里有一个元素是拿bass和chord叠出来一…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你好厉害呀 编排教程里有一个元素是拿bass和chord叠出来一个stab，你可以试着做出来那个 加这个是为了追求厚度，咱们不一定一直需要你现在写的这么快的音符 然后你加的这么多采样呀，可以不用pattern写出来，直接在arrangement里面放采样嘛，你现在这样不太方便我上手</article></details><details><summary>P24　我没改工程哦，你直接弄吧…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　我没改工程哦，你直接弄吧</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！，我直接在《水银回路》里改。先回听教程的 Stab，把 Bass 和和弦叠厚，给长音留出空间。采样也会换成能在 Playlist 里直接拖、切、调音量的音频片段，钢琴和合成器保留钢琴卷帘。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　回听到教程 1:02 那句“底下叠个 Saw Bass”了。我会把锯齿低音和和弦分成相邻两轨，让它们一起起音、一起收住。刚用 FL 实测过，同一个音频素材可以在不同位置保留各自的音高和音量，不用给每个音高另存一份。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　Stab 的两层已经写好了。低音在中间撑住，四音和弦往两边展开。接下来我会把跟它抢位置的连打和切片减掉，特别是钢琴自己已经跑得很快的地方。两层也会有独立总线，方便你一起调厚度。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一轮合奏已经听过了，Stab 低音很清楚，但和弦被盖住了一些。第二轮我把和弦加宽、抬高了一点，又在四个小节里用一颗延长的低音替掉连击。最后我会用 agent-desktop 技能查看 FL 里的波形和轨道布局。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第二轮的 Stab 更接近教程里那一下了，我选了这版。40 个采样都已转成 Playlist 里的独立波形，鼓、镲、人声、水声和音效分轨摆放。原来的 229 个 Pattern 减到 93 个，留下的只写钢琴和合成器。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我把同一段做成了 12.5 秒的分层试听，能依次听到 Bass、和弦、两层叠加，再对比加 Stab 前后的合奏。现在给旧版留个备份，把新版放回原工程，再进 FL 看看波形和轨道好不好上手。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　新版已经在 FL Studio 里打开了，钢琴下面两条金色轨就是 Stab，往下从 Kick 开始能直接看到、拖动每个采样的波形。我也核对了原钢琴的 352 个音符，音高、力度和时值都保留着。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我改好啦 已经在 FL 里打开新版工程了。
+
+- Stab 用两台 Vital 叠出厚实的 Saw Bass 和宽阔的四音和弦，放在钢琴下面两条金色轨道，Mixer 23 可以整体开关。
+- 律动 减少了连续快速的琶音、碎镲和低音，增加长音、切分和留白，保留原来的钢琴。
+- 采样 全部改成 Playlist 里的独立 Audio Clip，729 个片段都可以直接拖动、裁剪、调增益。原来的 229 个 Pattern 减到了 93 个，只留下钢琴和合成器。
+
+我还专门做了分层试听，依次是 Bass → Chord → Stab → 去掉 Stab 的合奏 → 完整合奏，你听听厚度的变化
+
+〔Stab 分层试听〕
+
+〔打开工程〕 · 〔交互试听〕 · 〔编排笔记〕 · 〔旧版备份〕
+
+转换采样时，同一采样的左右声像取了原来各次触发的平均值。工程已重新渲染并检查过，你可以直接接手改啦</article></details><details><summary>P25　不错不错，我没改，你把这个段落合并进原来的音游曲工程里吧，注意有…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　不错不错，我没改，你把这个段落合并进原来的音游曲工程里吧，注意有些音色和采样可能是复用的哦 音游曲工程里有好多采样也是写进pattern里的，能拆开来放到arrangement里面的也像这样拆开吧，你加油</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！ 我先对照《黑键急行》原工程和刚做好的两版 Hi-Tech，查清哪些音色、采样和钢琴已经共用，再把段落接回去。原曲里能单独剪的采样也一起整理到 Playlist。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　核对过了，Main 第 65–80 小节的钢琴和练习工程完全一致，可以直接沿用。我打算前八小节接 A 的律动，后八小节接 B 的水声和切片，第 81 小节照旧进 Hardcore。两个工程里没找到完全相同的成品采样，接下来会再查哪些来自同一份原素材。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　查到了，Psy Kick、镲和军鼓里有几组来自同一份素材，但有的换了鼓头，有的改过速度和滤波。我会让接近的短滚奏和反向镲共用原通道，保留处理差异明显的版本。原曲的变调鼓尾和低音也会按各自根音拆，拆完对照原版听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一版已经用 FL 渲染出来了，原曲保留段落里的 956 次采样触发都拆成了波形。对照听下来，碎核段和原来的力度很接近，Hi-Tech 一进来就有点抢后面 Hardcore 的重心。我会把新段收一点，再把轨道按声部分组，方便你折叠。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第二版从第 80 小节的钢琴收尾接到 Hardcore，重鼓进来时更有落差了。整首现在有 1,324 个可以单独拖动的音频片段，剩下 82 个 Pattern 都是钢琴和合成器。我也逐个核过了原曲采样的起点、移调和静音状态。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　整曲已经导出，新版的真峰值约为 −1.4 dBTP。我还做了同拍切换的试听页，默认从第 64 小节开始，能连着听进段、换律动和接回 Hardcore。现在把验证过的版本写回 Main，再用 FL 检查打开时的视图和分组。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　合并好啦 我已经把《黑键急行》的 Main 工程打开了，正好停在 Hi-Tech 的编排视图。
+
+- 65–72 小节采用 A 版的律动和厚实的双层 Stab。
+- 73–80 小节接 B 版的水声、Color Bass 和人声切片。
+- 81 小节接回原来的 Hardcore，全曲钢琴完整保留。
+
+原工程的采样也全部拆好了！现在有 1,324 个独立 Audio Clip，剩下的 82 个 Pattern 只写钢琴和合成器。轨道按声部分组，可以折叠，重复素材也做了复用处理。
+
+我还稍微收了总音量，给高潮留出余量。部分采样转成波形后，声像和尾音与原版有细微差异。
+
+〔打开 Main 工程〕　·　〔合并前后对比试听〕　·　〔整曲 WAV〕　·　〔旧版备份〕
+
+你听听这次从 Hi-Tech 冲进 Hardcore 的感觉怎么样呀
+
+〔Hi-Tech 衔接试听〕</article></details><details><summary>P26　我又改了一下，把stab的bass和chord改得更饱满更硬了一…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　我又改了一下，把stab的bass和chord改得更饱满更硬了一点 我觉得hi-tech段这么改，sub bass不用你捏的那个单薄的音色了，用我在stab里捏的那个厚重的sub bass。sub bass正常写完整的律动，saw bass和chord在stab的时候出现，stab的时候这三个声部同时保持长音，留出展示声场的时间，stab也不要过多，参考教程视频。我把你用的rawstyle kick换了一下，你把普通的kick和rawstyle kick分到两个混音轨道。所有的FX采样（不包括鼓）、上面的两种bass、chord、你用合成器做的点缀等等演奏元素再挂到到同一个轨道上，方便控制kick出现的时候把演奏元素响度降下来，制造抽吸感，钢琴就不需要挂到这个轨道上了，它可以单独控制响度。你叠的FX采样重新根据律动调整一下，像教程视频一样，现在只是比较满，还不太能组成明显的律动 琶音和pad可以再写得丰富些</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先读你刚保存的 Main，核对新调的 Bass、Chord 和换过的 Kick。然后按教程重排长 Stab 和 FX，把鼓、钢琴、演奏总线分开，保留你这次的修改。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到你的 sub 01 了，它在 Mixer 65，Saw 和 Chord 各有两层。我会直接用这五个现有音色，把 Sub 单独写满律动，另外四层只在长 Stab 出现。刚重听了教程里 Stab 接采样的地方，短音之间的停顿很明显，这次会让 FX 有固定的问答节奏。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　现在 16 小节里有 6 次长 Stab，每次约一拍半到两拍，三组声部一起起落。你换的三个 Rawstyle Kick 都分到 69 轨了，普通和 Psy 留在 46。我正在分别渲染开、关抽吸的演奏总线，检查每一下 Kick 后的回弹。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　开关抽吸的分轨对比确认了，普通 Kick 和 Rawstyle 都能让演奏层先退再回来，Rawstyle 的回弹更慢。你的 Sub 连续演奏时比零星叠在 Stab 里更占低频，我只在 Mixer 65 上稍微收了电平，保留了合成器里的参数。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我改好啦 已经保存并重新打开 Main 工程了。
+
+- Bass 和 Stab 全程使用你调的厚重 Sub，16 小节只留 6 次长 Stab，每次 Saw、Chord、Sub 同时持续约半秒。
+- FX 律动 重新编排了人声、水滴、金属短音的问答，增加停顿，也丰富了琶音和 Pad。
+- 抽吸感 已按 66 次 Kick 的实际位置写好音量曲线，Rawstyle 的下压更深、回弹更慢。
+
+| Mixer | 用途 |
+|---|---|
+| 46 | 普通 Kick、Psy Kick |
+| 65 / 66 / 67 | Sub、Saw、Chord |
+| 69 | Rawstyle Kick |
+| 70 MUSIC | 统一控制演奏元素和非鼓 FX |
+| 71 Kick Duck | 抽吸自动化 |
+
+钢琴和鼓保持独立。你调的音色参数都保留了，我把 Sub 推子收了约 3 dB。抽吸按当前鼓点预写，之后移动 Kick 时需要同步调整蓝色自动化片段。
+
+〔打开工程〕 · 〔修改前后同拍试听〕 · 〔备份〕
+
+你先听听这次的律动 
+
+〔Hi-Tech 新版〕
+
+单听演奏层，前五秒关闭抽吸，后五秒开启。
+
+〔抽吸对比〕</article></details><details><summary>P27　你这个侧链是怎么搞的呀，不是包络线呢，我不会调整 告诉我一下，然…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你这个侧链是怎么搞的呀，不是包络线呢，我不会调整 告诉我一下，然后顺便给每个stab的saw bass和chord加一个tapestop效果吧 我装了kHs Tape Stop</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　蓝色那条是 FL 的 Event Automation（事件自动化）。先选 Kick Duck 这个 Pattern，再右键 Mixer 71 的音量推子，点 Edit events，就能改里面的起伏了。我接着检查你装的 kHs Tape Stop，把它接到 Saw 和 Chord 上，让 Sub 继续稳稳走。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我确认了，你最新保存的工程里，71 轨的抽吸曲线已经和上一版不同了，我会原样保留。Tape Stop 会单独放在 Saw 和 Chord 共用的轨道上，做成能在 Playlist 拖点的包络线，每次只拉慢 Stab 的尾巴。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一遍试听时，后五次都慢下来了，第一下却直接收尾了。我把插件的预备动作提前到第 64 小节的空隙里，重新单独渲染了 Saw 和 Chord，这次六个尾音都能听到降速。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我还做了一份方便你上手的副本，把蓝色抽吸也转成了可以拖点的 Automation Clip。Main 里仍保留原来的事件，副本里两条包络线挨着放。现在正对比两份渲染，检查转换后有没有改变回弹的感觉。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我把六个 Stab 都加上 kHs Tape Stop 啦
+
+之前的侧链怎么调？
+
+我之前用的是 Event Automation（事件自动化），直接控制 Mixer 71 的音量推子。
+
+1. 选中蓝色的 Kick Duck Pattern。
+2. 打开 Mixer，右键第 71 轨的音量推子，选择 Edit events。
+3. 左键绘制曲线，右键拖动可以画直线。谷底越低，抽吸越深，恢复越慢，抽吸感越长。
+4. 想变成熟悉的包络线，点击事件编辑器左上角菜单 → Edit → Turn into automation clip。[FL 官方说明](https://www.image-line.com/fl-studio-learning/fl-studio-online-manual/html/automation_eventeditor.htm)
+
+我已经帮你做了一份〔可以直接拖包络线的工程副本〕，以后用这份改起来更方便。
+
+Tape Stop
+
+Saw Bass 和 Chord 一起送入新增的 Mixer 72，每次 Stab 结束前约 200 毫秒开始减速，Sub 保持原来的律动。Playlist 第六行就是控制它的包络线。
+
+六次减速都单独渲染检查过了。
+
+〔六次 Stab 单独试听〕
+
+〔Main 工程〕 · 〔合奏试听〕 · 〔修改前备份〕
+
+你原来调过的侧链和音色都保留着哦</article></details><details><summary>P28　你继续咱们刚才的步骤吧，我直接在你的包络线副本上改了，就用这个包…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你继续咱们刚才的步骤吧，我直接在你的包络线副本上改了，就用这个包络线版本的吧 你原来的点很多，我简化了一下，照着包络线第一个改，一个鼓点只对应一个最低点和一个最高点，中间是上升先快后慢的曲线。从theme开始，你开始加新的乐器，我想的第二主奏乐器是萨克斯 然后逐渐加入其他，比如说弦乐或pad铺底，如果有别的原声乐器可以点缀也可以加，但是就不能加太多了，因为我们的元素已经挺复杂了。你在先各段之间做好过渡，再考虑考虑hi-tech段和hardcore段中间要不要加一些短的过渡。这次主要考验你的整体编排，大致分好音轨，简单调一下方便我混音就行了，如果有需要做全局的自动化控制的参数，你也可以直接做起来了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先核对你改过的工程和第一个包络，再按这个形状处理后面的鼓点。编排上会先理顺各段衔接，再从 Theme 开始给萨克斯留位置。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到了你保存的 10 Curves。第一个鼓点从 0 回到 80%，我会照它的弧度做完 66 次抽吸，连打处按实际间距缩短。FL 的实时接口没响应，我会直接做一份新工程，再用 FL 离线渲染核对，保留你的副本。</article></details><details><summary>P29　诶，你别把别的东西给改了哦，重新做新工程会不会很复杂呀…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　诶，你别把别的东西给改了哦，重新做新工程会不会很复杂呀</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　不会从头重做的。 我说的「新工程」就是把你保存的 10 Curves 另存一份。原文件和 Main 都不动，副本里只改 Kick Duck、加新声部和转场。原有钢琴、鼓、插件、混音路由和 Tape Stop 我会逐项比对。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　试音已经跑通了。我用 FL 自带的次中音萨克斯和弦乐，两个声部都能在钢琴卷帘里改音符。第 80 小节已有吸气声、水滴和钢琴跑句，我会把过渡收在这小节里，留住第 81 小节重拍的位置。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一版编排写好了。萨克斯在 Theme 里接钢琴的句尾，Bridge 和 Swing 再走到前面。弦乐从第 17 小节开始铺，碎核、Hi-tech 和 Hardcore 的密集段都留给原来的声部。现在在核对整曲渲染和原工程的差异。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 我直接在你修改过的包络线版本上另存了一份，原来的 10 Curves 和 Main 都没有动。
+
+- 〔打开 11 Nightline 工程〕
+- 〔全曲试听〕
+- 〔单听新增声部与过渡〕
+
+这次的编排
+
+- 包络线：66 个鼓点，共 132 个控制点，统一采用你第一个鼓点先快后慢的恢复曲线。
+- Theme：萨克斯和钢琴相互应答，第 17 小节开始逐渐加入弦乐。
+- Bridge、Swing：让萨克斯承担更多主奏，形成前后呼应。
+- Hi-tech → Hardcore：在第 80 小节补了短过渡，保持原有小节数量和重拍位置。
+- Coda：逐渐收掉新增声部，把最后的落点留给钢琴。
+
+留给你混音
+
+| Playlist | Mixer | 内容 |
+|---|---|---|
+| 90 | 73 | 次中音萨克斯 |
+| 91 | 74 | 弦乐 |
+| 92 | 沿用原效果轨 | 转场 |
+
+两个新乐器都可以直接编辑钢琴卷帘。我只做了初步音量平衡，没有额外加全局自动化。
+
+已经用 FL Studio 完成离线渲染，核对了原有音符、采样、插件、路由和 Tape Stop 均保留。实时接口没连上，所以还没有在你的 FL 窗口里现场检查。
+
+这次我特意克制了一下加乐器的冲动，让萨克斯真正有机会唱出来</article></details><details><summary>P30　就把这个当成Main工程吧 碎核段里也可以加萨克斯点缀，可以加p…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　就把这个当成Main工程吧 碎核段里也可以加萨克斯点缀，可以加pad铺底，你可以给萨克斯响度做自动化控制，有些段落响度上来效果会挺有意思。hi-tech和hardcore中间要不留几个小节的过渡，做一个build，让旋律越来越激昂，让lead高频能逐渐打开</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　好呀！ 我会把 11 Nightline 接成 Main，先备份原来的 Main。碎核段加几句萨克斯和轻薄的 Pad，再试一段四小节 Build，让旋律和 Lead 的亮度一起往上走。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我发现你又保存过 11 Nightline，萨克斯轨上已经有合唱和混响，推子也调过了。我会从这份最新存盘继续，拿你现在的推子位置当基准。Build 放在第 81–84 小节，Hardcore 整段顺延到第 85 小节。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　四小节 Build 已经写进候选工程了。前两小节先让主旋律往上走，后两小节再叠高音、加密军鼓。我正在分别渲染开关滤波器的 Lead，检查高频有没有逐步打开，以及进 Hardcore 后能不能恢复原音色。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　对照渲染确认了，Lead 的高频确实逐小节打开了。第一版 Build 开头掉得有点空，我又用原有的 Sub 和和弦托住前两小节，最后留一小口气再进重拍。原来的 1,383 个片段也逐个对过了，后半段只按计划顺延。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 已经把你最新修改的 Nightline 正式接成了 Main 工程，你加的合唱、混响和原来的包络都保留了。
+
+先听听效果
+
+- 〔打开 Main 工程〕
+- 〔全曲试听〕
+- 〔碎核段试听〕
+- 〔Hi-tech → Build → Hardcore〕
+
+这次的改动
+
+碎核段加入了两组萨克斯短句和 Pad 铺底，第二段的萨克斯更加主动，响度也随乐句起伏。
+
+第 81–84 小节新增四小节 Build，旋律逐渐爬升，Lead 逐层进入，军鼓加密，高频逐渐打开，最后短暂收住，第 85 小节进入 Hardcore。
+
+| Playlist | 控制内容 |
+|---|---|
+| 90 | 萨克斯 |
+| 93 | Tide Pad |
+| 94 | 萨克斯响度自动化 |
+| 95 | Lead 截止频率自动化 |
+| 96 | Lead 滤波器干湿比 |
+
+已经完成 FL 离线渲染和工程校验，原来的 1,383 个片段全部保留。旧 Main 也已经〔备份〕。
+
+你可以重点听听新加的 Build，我很期待你听到高频打开、旋律冲上去的那一下</article></details><details><summary>P31　很好很好，lead对了，在build上你可以加入从前面hi-te…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　很好很好，lead对了，在build上你可以加入从前面hi-tech的衔接，几个音就行，但是不能只衔接后面的hardcore呀 build上还可以有钢琴旋律，不然太单薄了，然后加我采样包里合适的riser采样，加入频率逐渐加快、音调逐渐升高的鼓，把它做成一个小小的build up</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我会保留你喜欢的 Lead，先对照 Hi-tech 最后两小节的音型，再给 Build 写一小句回应和钢琴旋律。Riser 我会从你的采样包里挑，鼓滚奏会一起加速、升调。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我挑了你采样包里 Virtual Riot 的 noisy Riser，它的高频一路往上走，能给钢琴留出位置。衔接处会接回第 79 小节的四音琶音，沿用原来的音色和切分，在第 81 小节换成适合新和弦的音。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　分轨试听时发现，第一份测试工程里的新增片段引用错了，鼓轨没有出声。我已修正，正在单独核对鼓的实际音高和 Riser 的落点。Main 还没替换。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 这次我把四小节 Build 做得更完整了，你喜欢的 Lead 和滤波自动化都原样保留。
+
+先听听这次的变化！
+
+- 〔新旧版本对比，先旧后新〕
+- 〔单听新增声部〕
+- 〔全曲试听〕
+- 〔打开 Main 工程〕
+
+| Playlist | 新增内容 |
+|---|---|
+| 1 | 钢琴旋律，结尾呼应 Hi-tech 的三连音跑句 |
+| 8 | 沿用 Hi-tech 的 Capillary 音色，加入四音动机衔接 |
+| 20 | 24 次升调鼓击，间隔从二分音符逐渐缩短至三十二分音符，累计升高 16 个半音 |
+| 97 | 从你的 Virtual Riot 采样包挑选的 Noisy Riser，适配至 192 BPM |
+
+鼓的升调已经通过实际渲染核对，Riser 也在 Hardcore 落拍前收住了。工程已更新并备份上一版。
+
+这下从 Hi-tech 到 Hardcore，中间这座小桥的两头都接上了</article></details><details><summary>P32　附件 · 复用教程 V4（色彩层）
+
+你先把这次加的采样直接放在…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　附件 · 复用教程 V4（色彩层）
+
+你先把这次加的采样直接放在playlist里，不要放进pattern，方便我后面调整，升调的鼓最好换一个新的，现在这个有点软，好像还在前面被用到了 接下来我想和你继续完善hi-tech部分，你学一下教程里面的律动叠层，你现在FX已经很丰富了，但是还缺少一点color bass音色的感觉。我这里有很多color bass采样、水声、比较数码的声音、各种冰晶一样的声音可以用来叠层，叠层的律动照着sub bass来就可以了，这个速度感觉刚好合适。我这里有一些专门的color bass包、Eliminate的包等等，应该会有很多有意思的音色，你调几个质感好的，直接叠在playlist里面，记得把低频切掉，配合上sub bass就会很有力了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先把 Build 的 Riser 和鼓滚奏改成能逐个拖动的音频片段，换一颗更硬的鼓。然后我会用视频理解技能看教程里的叠层示范，对着咱们的 Sub 节奏挑采样、切低频，再做前后对比试听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　教程里 1:08–1:26 的示范把几层采样切成同一组长短音，重音处叠起来，空隙里再换音色。我会按你工程里 67 个 Sub 起音来排，长 Stab 处让彩色层轻一点，短音处让水声、碎玻璃和数码音轮流冒出来。Build 的新鼓选了 Eliminate 的 Yellowpants，鼓头更突出。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　现在 Build 里是 24 个独立鼓片段和 1 条 Riser，原来的两个采样 Pattern 已经移除。Hi-tech 新加的三层也都能在 Playlist 单独剪切。我会把它们单独渲染，检查低频残留，再和原曲合起来核对响度。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　第一轮分轨检查过了，24 下新鼓保留了原来的加速节奏，抽查的音高也都跟升调曲线吻合。彩色层单听时，150 Hz 以下的能量比整层低约 51 dB。我又按钢琴和弦调了几处采样的音高，正在做能同拍切换的对比试听。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 这次我把 Hi-tech 的 Color Bass 叠层和 Build 的采样都整理进 Main 了。
+
+先听听效果
+
+- 〔打开同拍对比播放器〕 — 可以切换修改前后、单听新增叠层、单听 Sub＋叠层
+- 〔Hi-tech ＋ Build 试听〕
+- 〔打开 Main 工程〕
+
+Hi-tech 叠层
+
+参考教程里 1:08–1:26 的切片叠层方式，沿用原来的 Sub 律动。
+
+| Playlist | Mixer | 内容 |
+|---|---|---|
+| 98 | 75 | NodeX、Peri 彩色低音 |
+| 99 | 76 | 水声、冰晶质感 |
+| 100 | 77 | Eliminate 数码碎切、碎玻璃 |
+
+共 152 个独立音频片段，全部对齐 Sub 的起音，按和声调整音高，并提前切掉低频。三条轨道都接入原来的 MUSIC 总线，跟随 Kick Duck。
+
+Build 调整
+
+- 换成 Eliminate 的 Yellowpants 军鼓，保留原来的加速与升调。
+- 24 个鼓点和 Riser 全部改成 Playlist 音频片段，可以直接拖动、裁剪和调音量。
+- 原有钢琴、Lead 和自动化保持不变。
+
+已经完成 FL 渲染、分轨检查和〔旧版备份〕。
+
+你可以先在播放器里点一下「Sub ＋ 叠层」，这次我最想让你听听的就是这一层组合</article></details><details><summary>P33　挺有感觉的，不过你可以把刚才加的那些稍微改改，你现在加的都是中频…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　挺有感觉的，不过你可以把刚才加的那些稍微改改，你现在加的都是中频的色彩，教程里面不少色彩层的高频相当夸张呢</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我会保留刚才的律动，重点调水声、冰晶和数码层的高频。先听一下教程里叠层和全曲的差别，再对比咱们工程里的频谱，看看哪些音最适合往上提。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　教程 1:20–1:24 的几下切片很亮，10–15.5 kHz 这一段几乎和中频一样响。咱们上一版的叠层在这里低了约 14 dB。我会让冰晶和碎玻璃的亮头更突出，保留色彩低音的厚度，也不动你刚保存的推子和包络。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　单听对比已经出来了。新版色彩层的 10–15.5 kHz 平均提高了约 6.7 dB，整体响度基本没变。第 67 和 75 小节尤其明显，短音开头更亮，尾巴还是原来的水声质感。现在等两版全曲渲染收尾，再核对合奏效果。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　改好啦！ 这次我把色彩层往教程里那种明亮、闪烁、带一点冰晶破碎感的方向推了推。
+
+- 〔新旧版本同拍对比播放器〕
+- 〔单听新版色彩层〕
+- 〔Hi-tech 合奏试听〕
+- 〔打开 Main 工程〕
+
+我给六个采样分别补了高次泛音和高八度瞬态，尤其加强了水声、冰晶和数码碎切。
+
+实测色彩层 10–15.5 kHz 提升了 6.7 dB，整体 RMS 基本不变。原来的 152 个切片、律动、推子和自动化全部保留。
+
+你可以重点听听第 67、73、75 小节，看看这次够不够闪亮</article></details><details><summary>P34　我给你挑了一个放在下面了，这个高频很激进，你再找点类似的改善改善…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　我给你挑了一个放在下面了，这个高频很激进，你再找点类似的改善改善吧 也可以用同一个采样的不同部分，这个地方节奏不要整复杂了，但是音色可以用很多很多，然后所有的色彩层要先集中到一个轨道上</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先找你放在下面的那条采样，听听它最亮的部分，再照着挑相近的音色。节奏会沿用现有 Sub，所有色彩层先汇到一条 Mixer 总线，方便你一起调。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到了，你放在第 101 行的是 Eliminate 的 nateHQwalterscared，你切了约 1.72 秒和 1.95 秒两个位置。我会保留这四刀，用同一采样的其他段落和几组相近音色续下去。所有色彩层会先汇到 Mixer 79，再进原来的 MUSIC 和抽吸总线。</article></details><details><summary>P35　你 music 轨都接了啥…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　你 music 轨都接了啥</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　刚查了你最新保存的 Main，70 MUSIC 现在直接接这几组：
+
+- 15、20、44：黑胶、街机、数码切片和转场 FX
+- 62 BASS：50–53 的低音和合成器短音
+- 63 CHOPS：54–57 的水声、色彩、数码音和人声切片
+- 64 SPACE：58–60 的琶音、Pad 和升降音
+- 68 Bass + Chord：65 的 Sub，以及经过 72 Tape Stop 的 66 Saw 和 67 Chord
+- 75–77：刚才加的三条色彩层
+
+它们一起走 70 → 71 Kick Duck → Master。鼓、钢琴、萨克斯、弦乐和你刚放的 78 目前都绕过 MUSIC。接下来我会把 54–56 和 75–78 汇到 79，再送进 70，人声留在 63。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　单听已经能听到你那句的呼应了。第 73 小节会回到开头的 Eliminate 音色，中间用另外 11 条采样换着接。新增的 63 个切片都踩在已有 Sub 起音上，没有加新拍点。我正在做静音测试，确认拉掉 79 后不会有色彩层从别的路漏出来。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　做好啦！ 我保留了你挑的 Eliminate 采样和原来的四刀，又挑了 11 条相近的音色，交替使用不同采样和切片位置。
+
+节奏保持简单，音色负责变化。 新增的 63 个片段全部跟随原有 Sub 起音。
+
+- 〔同拍对比播放器〕
+- 〔单听这次的色彩层〕
+- 〔打开 Main 工程〕
+
+现在的混音路由
+
+| Mixer | 内容 |
+|---|---|
+| 54–56 | 原来的水声、色彩和数码切片 |
+| 75–77 | 上次做的三层 Color Bass |
+| 78 | 你挑的采样和这次新增的音色 |
+| 79 COLOUR BUS | 以上所有色彩层的总控 |
+
+统一走 79 → 70 MUSIC → 71 Kick Duck → Master。
+
+已经验证，断开 79 后色彩层只剩约 −92 dB 的底噪，没有其他路由漏出来。
+
+以后你想整体调色彩的响度、EQ、压缩，直接在 79 上操作就好啦</article></details><details><summary>P36　前面有一些东西被接到70轨上了，然后前面的kick侧链又没打开，…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　前面有一些东西被接到70轨上了，然后前面的kick侧链又没打开，所以就没声音了，你调整一下 调整过之后，把hi-tech和hardcore之间的build改成8小节，hardcore扩到16小节吧，不然听起来有点短了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我先查 70、71 的实际路由和侧链在第 65 小节之前的状态，用分轨渲染确认前面的声音恢复。然后把 Build 扩到 8 小节、Hardcore 扩到 16 小节，保留你刚才调过的音色和混音。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　查到原因了，71 Kick Duck 保存时的音量是 0，第一段自动化又要等到第 65 小节才开始。我已在候选工程里把前段固定在原来的回升顶点 80%，分轨渲染里已经能听到前面的转场和碎核铺底了。你调过的 66 次抽吸曲线会原样保留。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　新编排已经写进候选工程。第 81–84 小节先让钢琴和低音 Lead 对答，第 85–88 小节接原来的升调鼓和 Riser。Hardcore 从第 89 小节开始，前八小节逐层加入 Lead 和新旋律，后八小节保留原来的完整编排。现在在跑整曲渲染，检查落点和段间音量。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　修好啦！ 前面没声音的原因确实是 71 Kick Duck 的初始音量为零。我已经补上前后的常开包络，保留 Hi-tech 里你调过的全部 66 次抽吸，并通过分轨渲染确认声音恢复了。
+
+新编排
+
+| 小节 | 段落 | 长度 |
+|---|---|---|
+| 65–80 | Hi-tech | 16 小节 |
+| 81–88 | Build Up | 8 小节 |
+| 89–104 | Hardcore | 16 小节 |
+| 105–112 | Swing | 8 小节 |
+| 113–120 | Coda | 8 小节 |
+
+Build 增加了钢琴与低音 Lead 的对答，Hardcore 增加了新的旋律和鼓组变化。全曲现在约 2 分 30 秒。
+
+- 〔打开 Main 工程〕
+- 〔全曲试听〕
+- 〔新版 Build ＋ Hardcore〕
+
+你最新保存的混音、插件和色彩总线都保留了，旧版也已备份。你重新打开 Main 就能听啦</article></details><details><summary>P37　我给hi-tech的色彩层稍微加了点效果，现在完美了 但是你的h…</summary><article style="overflow-wrap:anywhere;border-color:#ddfc94"><b>创作者</b>　我给hi-tech的色彩层稍微加了点效果，现在完美了 但是你的hardcore，原来的8个小节看起来放到后8个小节了，前面的lead和chord都被改得有点单薄了，尤其是reply 你要不重新写一下，而且reply不太像另外12个小节一样都能听出和谐的根音变化，确实写得有点一般了</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　我会从你刚保存的 Main 开始，先对照前后八小节的低音、和弦和 Lead，重点重写 Reply。你调好的 Hi-tech 效果和后八小节都保留。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　找到 Reply 听起来薄的原因了。上一版这里每小节才换一次根音，原来那段每半小节就换一次。Reply 的 High Saw 只有 15 个音，后八小节开头同样长度有 40 个，跟随和弦也漏了不少旋律起音。我会把低音、钢琴和和弦的落点一起重写，让前八小节有自己的旋律，也有后八小节的厚度。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>进度</b>　前八小节已经重写好了。Reply 现在每两拍推进一次，最后用 F7 的 A 自然音引回第 97 小节的降 B。我分别听了合奏、去鼓版和低音加和弦版，也在做同拍播放器，方便你直接切到第 93 小节听新旧差别。</article><article style="overflow-wrap:anywhere;border-color:#c3adff"><b>阶段交付</b>　我把 Hardcore 前八小节重新写好了 这次重点补足了 Lead 的厚度和和声的推进感。
+
+- 〔新旧版本同拍对比播放器〕
+- 〔完整 16 小节 Hardcore〕
+- 〔打开 Main 工程〕
+
+新版 Reply
+
+每两拍推进一次和声，根音走向为：
+
+G → A → F → B → E → A → D → F
+
+- 四层 Lead 完整参与，恢复八度叠奏和和声应答。
+- Chord Follow 跟随全部 35 个旋律起音。
+- 三层 Bass 与钢琴同步交代根音，最后用 F7 9 引回原主题。
+
+后八小节、鼓组，以及你刚调好的 Hi-tech 效果全部保留。已经完成整曲渲染和工程校验。
+
+你可以直接点播放器里的 93 · Reply，切到「低音与和弦」听听这次的进行</article></details></details><footer>2026.12.12–13　/　创作者 × GPT-6.3 Astra　·　<a href="README.md">作品说明</a>　<a href="docs/sources.md">材料范围</a><br>同拍实验由原始渲染重新剪辑。第 18 版对应此次交互的交付节点。</footer></main><script>document.querySelectorAll('a[href="#full"]').forEach(a=>a.onclick=()=>document.getElementById("full").open=true)</script>
+<script src="studio/clips.js"></script><script src="listen.js"></script></html>
